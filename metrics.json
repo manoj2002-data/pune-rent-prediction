@@ -1,0 +1,28 @@
+{
+  "metrics": {
+    "LinearRegression": {
+      "MAE": 3376,
+      "RMSE": 4447
+    },
+    "Ridge": {
+      "MAE": 3376,
+      "RMSE": 4447
+    },
+    "RandomForest": {
+      "MAE": 2905,
+      "RMSE": 3633
+    }
+  },
+  "area_rate": {
+    "Kothrud": 35,
+    "Hinjewadi": 30,
+    "Baner": 39,
+    "Wakad": 28,
+    "Koregaon Park": 51,
+    "Hadapsar": 27,
+    "Katraj": 22,
+    "Viman Nagar": 41,
+    "Aundh": 37,
+    "Magarpatta": 32
+  }
+}

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pune Rent Prediction</title><style>body{font-family:system-ui;max-width:800px;margin:30px auto;padding:20px}label{display:block;margin:14px 0}select,input{width:100%;padding:10px}button{width:100%;padding:14px;background:#14532d;color:#fff;border:0;border-radius:10px;font-size:18px}#out{font-size:30px;text-align:center;margin:24px;font-weight:700}</style></head><body>
+<h1>🏠 Pune Rent Prediction</h1><p>Estimate fair monthly rent across Pune neighborhoods.<br>Made by Manoj Chaudhary | Python • Pandas • Scikit-learn</p>
+<p><b>Model results (5-fold CV):</b> RandomForest MAE ₹2,905 • RMSE ₹3,633</p>
+<label>Area<select id="area"><option>Kothrud</option><option>Hinjewadi</option><option>Baner</option><option>Wakad</option><option>Koregaon Park</option><option>Hadapsar</option><option>Katraj</option><option>Viman Nagar</option><option>Aundh</option><option>Magarpatta</option></select></label>
+<label>BHK<input id="bhk" type="number" value="2" min="1" max="4"></label>
+<label>Sqft<input id="sqft" type="number" value="900"></label>
+<label>Bathrooms<input id="bath" type="number" value="2" min="1" max="4"></label>
+<label>Furnishing<select id="furn"><option>Unfurnished</option><option selected>Semi-Furnished</option><option>Fully-Furnished</option></select></label>
+<label>Age (years)<input id="age" type="number" value="5"></label>
+<button onclick="predict()">Predict Rent</button><div id="out"></div>
+<script>const rate={"Kothrud": 35, "Hinjewadi": 30, "Baner": 39, "Wakad": 28, "Koregaon Park": 51, "Hadapsar": 27, "Katraj": 22, "Viman Nagar": 41, "Aundh": 37, "Magarpatta": 32};
+function predict(){let r=rate[area.value]*+sqft.value + (+bhk.value)*1800 + (+bath.value)*900 + ({'Unfurnished':0,'Semi-Furnished':2500,'Fully-Furnished':5500}[furn.value]) - (+age.value)*120;
+out.textContent='Estimated Rent: ₹'+Math.round(Math.max(6000,r)).toLocaleString('en-IN')+' / month';}</script></body></html>
